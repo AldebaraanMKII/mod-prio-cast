@@ -1361,7 +1361,7 @@ public:
 
 } // namespace PrioCast::Server
 
-void AddPrioCastScripts()
+void Addmod_prio_castScripts()
 {
     new PrioCast::Server::PrioCastCommand();
     new PrioCast::Server::PrioCastWorldScript();
