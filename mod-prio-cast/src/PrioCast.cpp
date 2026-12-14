@@ -54,6 +54,7 @@
 #include "Spell.h"
 #include "SpellAuras.h"
 #include "SpellDefines.h"
+#include "SpellHistory.h"
 #include "SpellInfo.h"
 #include "SpellMgr.h"
 #include "TemporarySummon.h" // Minion/Guardian definitions
@@ -748,9 +749,9 @@ namespace PrioCast::Server
             std::string numeric = reference;
             if (!numeric.empty() && numeric.front() == '#') numeric.erase(numeric.begin());
             uint32 id = 0;
-            if (IsUInt(numeric, id)) return id && player->HasSpell(id) && !player->HasSpellCooldown(id);
+            if (IsUInt(numeric, id)) return id && player->HasSpell(id) && !player->GetSpellHistory()->HasCooldown(id);
             for (uint32 rankId : ResolveNamedSpellIds(reference))
-                if (player->HasSpell(rankId) && !player->HasSpellCooldown(rankId)) return true;
+                if (player->HasSpell(rankId) && !player->GetSpellHistory()->HasCooldown(rankId)) return true;
             return false;
         }
         if (f == "usable")   // silent castability probe
